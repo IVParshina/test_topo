@@ -1,0 +1,45 @@
+imports:
+- <normative-types.yml>
+metadata:
+  template_author: BASIS
+  template_name: ru.parshina.topologies.empty_node
+  template_version: 1.0.0
+
+node_types:
+  ru.parshina.nodes.empty_node:
+    derived_from: tosca.nodes.Root
+    properties:
+      name:
+        type: string
+        default: "AbstractNode"
+topology_template:
+  inputs:
+    vdcs_id:
+      type: string
+      metadata:
+        type: bcc_vdcs
+        label: ВЦОД
+  node_templates:
+    abstract_node:
+      properties:
+        name: "Abstract_node"
+      type: ru.parshina.nodes.empty_node
+  workflows:
+    install:
+      steps:
+        empty_created:
+          activities:
+          - delegate: install
+          target: abstract_node
+    update:
+      steps:
+        empty_update:
+          target: abstract_node
+          activities:
+          - delegate: update
+    uninstall:
+      steps:
+        delete_plug:
+          activities:
+          - delegate: uninstall
+          target: abstract_node
