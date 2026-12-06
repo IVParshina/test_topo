@@ -1,7 +1,7 @@
 imports:
 - <normative-types.yml>
 metadata:
-  template_author: BASIS
+  template_author: PAR
   template_name: ru.parshina.topologies.empty_node
   template_version: 1.0.0
 
@@ -13,12 +13,6 @@ node_types:
         type: string
         default: "AbstractNode"
 topology_template:
-  inputs:
-    vdcs_id:
-      type: string
-      metadata:
-        type: bcc_vdcs
-        label: ВЦОД
   node_templates:
     abstract_node:
       properties:
