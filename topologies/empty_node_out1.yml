@@ -1,9 +1,12 @@
-imports:
-- <normative-types.yml>
+tosca_definitions_version: tosca_simple_yaml_1_2
+
 metadata:
   template_author: PAR
   template_name: ru.parshina.topologies.empty_node
   template_version: 1.0.0
+  
+imports:
+- <normative-types.yml>
 
 node_types:
   ru.parshina.nodes.empty_node:
